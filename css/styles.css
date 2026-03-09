@@ -1,0 +1,1012 @@
+/* ============================================================
+   styles.css â€” Trivia Ruleta
+   ============================================================ */
+
+
+   /* --- Local Font Definitions --- */
+
+/* Poppins */
+@font-face {
+    font-family: 'Poppins-Local';
+    src: url('../fonts/Poppins-Regular.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Poppins-Local';
+    src: url('../fonts/Poppins-Bold.woff') format('woff');
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Poppins-Local';
+    src: url('../fonts/Poppins-Black.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+}
+
+/* Montserrat */
+@font-face {
+    font-family: 'Montserrat-Local';
+    src: url('../fonts/Montserrat-Regular.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Montserrat-Local';
+    src: url('../fonts/Montserrat-Bold.woff') format('woff');
+    font-weight: 700;
+    font-style: normal;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+button {
+    background: none;
+    /* Remove background */
+    border: none;
+    /* Remove border */
+    padding: 0;
+    /* Remove padding */
+    margin: 0;
+    /* Remove margin */
+    font: inherit;
+    /* Inherit font styles */
+    color: inherit;
+    /* Inherit text color */
+    cursor: pointer;
+    /* Change cursor to pointer */
+    outline: none;
+    /* Remove outline */
+}
+
+:root {
+    --blue: #0072CE;
+    --text-blue: #4D7899;
+    --text-light: #fafbfc;
+    --gradient-start: #d7f0f8;
+    --gradient-end: #fef8ea;
+    --light-blue: #aadeee;
+    --text-green: #11cc54;
+    --grey: #606060;
+
+    /* Font Family */
+    --ff-poppins: 'Poppins-Local', sans-serif;
+    --ff-montserrat: 'Montserrat-Local', sans-serif;
+
+}
+
+body {
+    font-family: var(--ff-poppins);
+    background: var(--text-light);
+    color: black;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* â”€â”€ Screens â”€â”€ */
+.screen {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease;
+    display: flex;
+    overflow: hidden;
+}
+
+.screen.active {
+    opacity: 1;
+    pointer-events: all;
+    width: 100%;
+}
+
+/* â”€â”€ Top bar â”€â”€ */
+.top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    height: 58px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0 22px;
+
+}
+
+.badge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 20%;
+    max-width: 150px;
+}
+
+.badge img {
+    width: 100%;
+    height: 100%;
+}
+
+
+.top-actions {
+    grid-column: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 20px 0 0;
+}
+
+.top-btn {
+    padding: 8px 15px;
+    font-family: var(--ff-poppins);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .5px;
+    border-radius: 50px;
+    border: none;
+    background: var(--blue);
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all .15s;
+    white-space: nowrap;
+}
+
+.top-btn:hover {
+    background: #fff;
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.top-btn.sound-off {
+    color: var(--faint);
+    border-color: var(--gm);
+}
+
+.top-btn.sound-off:hover {
+    color: var(--text);
+    border-color: var(--accent);
+}
+
+.character_1 {
+
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    z-index: 9;
+    width: 380px;
+    height: 380px;
+    transform: translate(-125%, -5%);
+}
+
+.character_2 {
+    position: absolute;
+    bottom: 0;
+    right: 50%;
+    z-index: 9;
+    width: 300px;
+    height: 380px;
+    transform: translate(160%, -5%);
+}
+
+.character_2.is-question {
+    /* Left edge of board */
+    left: 0;
+    transform: scaleX(-1) translate(-20%, 0);
+    max-width: 190px;
+    height: auto;
+}
+
+.character_3 {
+    position: absolute;
+    bottom: 0;
+    z-index: 9;
+    max-width: 320px;
+    height: 300px;
+
+    /* Left edge of board, shifted slightly outward */
+    left: 0;
+    transform: translate(10%, 0%);
+}
+
+.character_4 {
+    position: absolute;
+    bottom: 0;
+    z-index: 9;
+    max-width: 380px;
+    height: 380px;
+
+    /* Right edge of board, shifted slightly outward */
+    right: 0;
+    transform: translate(0%, -5%);
+}
+
+
+.character_1 img,
+.character_2 img,
+.character_3 img,
+.character_4 img {
+    width: 100%;
+    height: 100%;
+}
+
+/* â”€â”€ Screen 1 Â· Ruleta â”€â”€ */
+#s-roulette {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background: var(--bg);
+    padding-top: 58px;
+    background-image: url(../imgs/bg-screen1.webp);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.roulette-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    text-align: center;
+    line-height: 1.1;
+    color: var(--text-light);
+    text-transform: uppercase;
+    text-shadow: 2px 2px 9px rgba(0, 0, 0, 0.7);
+    margin-bottom: 20px;
+}
+
+.roulette-title span {
+    font-size: 4rem;
+}
+
+.curved-text {
+    font-family: var(--ff-poppins);
+    font-size: 1.35rem;
+    font-weight: 700;
+    fill: var(--text-light);
+    text-shadow: 0px 5px 15px rgba(0, 0, 0, 1);
+}
+
+.roulette-scene {
+    position: relative;
+    width: 460px;
+    height: 460px;
+}
+
+.curved-svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 5;
+    width: 120%;
+    height: 120%;
+}
+
+#wheel {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(0deg);
+    width: 460px;
+    height: 460px;
+    z-index: 2;
+    display: block;
+}
+
+#wheel-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    cursor: pointer;
+    width: 170px;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#wheel-btn img {
+    width: auto;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate(-5%, -7%) rotate(-45deg);
+}
+
+#wheel-btn p {
+    position: relative;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--grey);
+}
+
+
+#wheel-btn.spinning {
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.spin-msg {
+    position: absolute;
+    bottom: -34px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--faint);
+    opacity: 0;
+    transition: opacity .2s;
+    z-index: 20;
+}
+
+.spin-msg.show {
+    opacity: 1;
+}
+
+
+.q-card,
+.res-card {
+    /* Maintain board proportions on any screen size.
+       Width drives the size; height is derived from aspect ratio. */
+    width: min(80vw, calc(80vh * (950 / 580)));
+    aspect-ratio: 950 / 580;
+    height: auto;
+    background-image: url(../imgs/board.webp);
+    background-position: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    text-align: center;
+}
+
+.q-hd {
+    background: var(--accent);
+    color: #fff;
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    display: none;
+}
+
+.q-tag {
+    font-size: .6rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: .5;
+}
+
+.q-sc {
+    font-size: .7rem;
+    font-weight: 700;
+    opacity: .6;
+}
+
+.q-body {
+    padding: 30px 28px;
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.q-txt {
+    font-size: 2.5rem;
+    text-align: center;
+    font-weight: 800;
+    color: var(--text-light);
+    line-height: 1;
+    margin-bottom: 26px;
+    text-transform: uppercase;
+}
+
+.ans-list {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    font-weight: 00;
+}
+
+.ans-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 16px;
+    min-height: 80px;
+    border-radius: 50px;
+    background-color: var(--light-blue);
+    background-image: linear-gradient(45deg, var(--gradient-start), var(--gradient-end));
+    cursor: pointer;
+    font-family: var(--ff-montserrat);
+    font-size: .88rem;
+    font-weight: 700;
+    color: var(--text-blue);
+    text-align: center;
+    transition: all .15s;
+}
+
+/*
+.ans-btn:hover {
+    background-image: none;
+}*/
+
+.ans-letter {
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .72rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    color: var(--muted);
+    transition: all .15s;
+}
+
+.ans-btn:hover .ans-letter {
+    color: var(--text-blue);
+}
+
+.ans-btn.correct {
+    background-image: none;
+    background-color: #11cc54;
+    color: #fff;
+    animation: flashCorrect 0.45s ease forwards;
+}
+
+.ans-btn.wrong {
+    background-image: none;
+    background-color: #e63946;
+    color: #fff;
+    animation: flashWrong 0.45s ease forwards;
+}
+
+.ans-btn.dim {
+    background-image: none;
+    background-color: rgba(200, 220, 235, 0.35);
+    color: rgba(77, 120, 153, 0.45);
+    transform: scale(0.97);
+    transition: all 0.3s ease;
+}
+
+@keyframes flashCorrect {
+    0% {
+        transform: scale(1);
+        background-color: #aadeee;
+    }
+
+    40% {
+        transform: scale(1.04);
+        background-color: #11cc54;
+    }
+
+    100% {
+        transform: scale(1);
+        background-color: #11cc54;
+    }
+}
+
+@keyframes flashWrong {
+    0% {
+        transform: scale(1);
+        background-color: #aadeee;
+    }
+
+    40% {
+        transform: scale(1.04);
+        background-color: #e63946;
+    }
+
+    100% {
+        transform: scale(1);
+        background-color: #e63946;
+    }
+}
+
+.ans-btn:disabled {
+    cursor: not-allowed;
+}
+
+.q-ft {
+    padding: 0 28px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 50%;
+    display: none;
+}
+
+.prog-wrap {
+    flex: 1;
+    height: 3px;
+    background: var(--text-light);
+    border-radius: 4px;
+}
+
+.prog-bar {
+    height: 100%;
+    background: var(--blue);
+    border-radius: 4px;
+    transition: width .3s;
+}
+
+.prog-lbl {
+    font-size: .65rem;
+    font-weight: 700;
+    color: var(--text-light);
+    white-space: nowrap;
+}
+
+/* â”€â”€ Screens 3 & 4 Â· Resultados â”€â”€ */
+#s-correct,
+#s-incorrect,
+#s-final,
+#s-question {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 58px 0px 50px;
+    background-image: url(../imgs/question_bg.webp);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+#s-final {
+    background-image: url(../imgs/bg_final.webp);
+}
+
+
+.res-title,
+.res-title-incorrect {
+    font-size: 6rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 6px;
+    color: var(--text-green);
+    text-shadow: 1px 3px 15px rgba(0, 0, 0, 0.5);
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.res-title-incorrect {
+    color: var(--text-light);
+    font-size: 5rem;
+    font-weight: 700;
+}
+
+.res-title-smaller {
+
+    font-size: 3rem;
+
+    display: block;
+}
+
+.res-sub {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.ans-box {
+    padding: 1.5rem;
+    min-height: 180px;
+    background: var(--light-blue);
+    border-radius: 20px;
+    max-width: 65%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.ans-lbl {
+    font-size: 2.4rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-blue);
+    margin-bottom: 6px;
+    font-family: var(--ff-montserrat);
+    font-weight: 800;
+}
+
+.ans-txt {
+    font-size: .86rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.4;
+    display: none;
+}
+
+.ans-exp {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-blue);
+    margin-top: 5px;
+    line-height: 1.2;
+}
+
+.res-ft {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.btn-p {
+    padding: 11px 30px;
+    background: var(--blue);
+    color: var(--text-light);
+    font-family: var(--ff-montserrat);
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background .15s, transform .1s;
+    margin-top: 20px;
+}
+
+.btn-p:hover {
+    background: white;
+    transform: translateY(-1px);
+    color: var(--blue);
+}
+
+/* â”€â”€ Screen 5 Â· Final â”€â”€ */
+.final-card {
+
+    text-align: center;
+    color: var(--text-light);
+    text-shadow: 2px 2px 10px black;
+    transform: translate(0px, -160px);
+}
+
+.fi {
+    font-size: 2.6rem;
+    margin-bottom: 18px;
+}
+
+.ft {
+    line-height: 1;
+    font-size: 6rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 7px;
+    text-transform: uppercase;
+}
+
+.fs2 {
+    font-weight: 800;
+    font-size: 1.5rem;
+    margin-bottom: 28px;
+}
+
+.final-msg {
+
+    position: absolute;
+    bottom: 0;
+    height: auto;
+    padding: 3rem 2rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url(../imgs/curved-gradient.webp);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.final-msg p {
+
+    position: relative;
+    z-index: 1;
+    font-size: 0.7rem;
+    color: var(--text-blue);
+}
+
+
+.sv {
+    font-size: 1.8rem;
+    font-weight: 900;
+}
+
+.sl {
+    font-size: .6rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-top: 3px;
+}
+
+
+/*---------------------- MEDIA QUERIES -------------------------*/
+
+/* ── Small phones (portrait) ── */
+@media (max-width: 480px) {
+    .q-txt {
+        font-size: 1rem;
+        margin-bottom: 14px;
+    }
+
+    .q-body {
+        padding: 16px 14px;
+        width: 88%;
+    }
+
+    .ans-btn {
+        font-size: .72rem;
+        min-height: 52px;
+        padding: 10px 12px;
+        border-radius: 30px;
+    }
+
+    .ans-list {
+        gap: 6px;
+    }
+
+    .res-title {
+        font-size: 3.5rem;
+    }
+
+    .res-title-incorrect {
+        font-size: 2.5rem;
+    }
+
+    .res-title-smaller {
+        font-size: 1.8rem;
+    }
+
+    .res-sub {
+        font-size: .75rem;
+    }
+
+    .ans-lbl {
+        font-size: 1.2rem;
+    }
+
+    .ans-exp {
+        font-size: .78rem;
+    }
+
+    .ans-box {
+        padding: 1rem;
+        max-width: 88%;
+    }
+
+    .roulette-title {
+        font-size: 2rem;
+    }
+
+    .roulette-scene {
+        width: 280px;
+        height: 280px;
+    }
+
+    #wheel {
+        width: 280px;
+        height: 280px;
+    }
+}
+
+@media screen and (max-width: 1300px) {
+
+    .character_3,
+    .character_4 {
+        height: auto;
+        max-width: 300px;
+    }
+
+}
+
+@media screen and (max-width: 1000px) {
+
+    .q-txt {
+        font-size: 1.4rem;
+        margin-bottom: 10px;
+    }
+
+    .q-body {
+        width: 95%;
+        padding: 2rem;
+    }
+
+
+    .character_2.is-question {
+        height: auto;
+        max-width: 150px;
+    }
+
+    .character_3,
+    .character_4 {
+        height: auto;
+        max-width: 250px;
+    }
+
+    .ans-btn {
+        font-size: 0.8rem;
+        padding: 0.2rem 0.8rem;
+    }
+}
+
+@media screen and (max-width: 900px) {
+
+    .res-title,
+    .res-title-incorrect {
+        font-size: 3rem;
+    }
+
+    .res-sub {
+        font-size: 1rem;
+    }
+
+    .ans-lbl {
+        font-size: 1.4rem;
+    }
+
+    .ans-exp {
+        font-size: 0.8rem;
+    }
+
+    .ans-box {
+        max-width: 70%;
+        padding: 1rem;
+    }
+
+    .character_3,
+    .character_4 {
+        height: auto;
+        max-width: 200px;
+    }
+}
+
+
+
+
+@media (max-height: 600px) and (orientation: landscape) {
+
+    /* Common adjustments for all characters */
+    .character_1,
+    .character_2,
+    .character_3,
+    .character_4 {
+        height: 220px;
+        /* Scaled down from 380px */
+        width: auto;
+        /* Maintain aspect ratio */
+    }
+
+    .character_1 {
+        width: 220px;
+        left: 0;
+        transform: translate(5%, -2%);
+    }
+
+    .character_2 {
+        max-width: 220px;
+        right: 0;
+        transform: translate(-5%, -2%);
+    }
+
+    /* Specific fix for the question state */
+    .character_2.is-question {
+        height: 180px;
+        max-width: 140px;
+        transform: scaleX(-1) translate(-20%, -5px);
+    }
+
+    .character_3 {
+        max-width: 200px;
+        height: 190px;
+        left: 0;
+        transform: translate(5%, 0);
+    }
+
+    .character_4 {
+        max-width: 220px;
+        right: 0;
+        transform: translate(-5%, -2%);
+    }
+
+    .q-body {
+        width: 95%;
+        padding: 5%;
+    }
+
+    .q-txt {
+        font-size: 1rem;
+        margin-bottom: 10px;
+    }
+
+
+
+
+    .ans-list button {
+        min-height: 50px;
+        gap: 6px;
+        font-size: 0.7rem;
+    }
+
+    .roulette-title {
+        font-size: 1.6rem;
+        margin-bottom: 8px;
+    }
+
+    .roulette-scene {
+        width: min(52vh, 340px);
+        height: min(52vh, 340px);
+    }
+
+    #wheel {
+        width: min(52vh, 340px);
+        height: min(52vh, 340px);
+    }
+
+    #wheel-btn {
+        width: 90px;
+        height: 100px;
+    }
+
+    #wheel-btn img {
+        height: 100px;
+    }
+
+    #wheel-btn p {
+        font-size: 1rem;
+    }
+
+
+}
+
+
+@media (max-height: 1000px) and (orientation: landscape) {
+
+    .final-msg {
+        padding: 2rem 1rem;
+    }
+
+    .final-msg p {
+        font-size: 0.5rem;
+    }
+}
